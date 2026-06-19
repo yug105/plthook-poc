@@ -102,7 +102,7 @@ static inline void dyn_symbol_info(void* symbol) {
 }
 
 static inline void dyn_handle_info(dyn_handle_t handle) {
-#if !defined(WIN32) && !defined(_WIN32) && !defined(__APPLE__)
+#if !defined(WIN32) && !defined(_WIN32) && !defined(__APPLE__) && !defined(__HAIKU__)
     const struct link_map *link_map = 0;
     const int ret = dlinfo(handle, RTLD_DI_LINKMAP, &link_map);
     assert(link_map != 0);
