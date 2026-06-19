@@ -113,3 +113,34 @@ jobs:
             cmake -DCMAKE_BUILD_TYPE=${{ matrix.build }} ..
             cmake --build .
             ctest -VV
+    
+  tests_on_haiku:
+        name: Tests on Haiku
+        runs-on: ubuntu-latest
+        strategy:
+          fail-fast: false
+          matrix:
+            build: [Debug, Release]
+
+        steps:
+          - uses: actions/checkout@v4
+
+          - name: Test on Haiku
+            uses: cross-platform-actions/action@v1.2.0
+            with:
+              operating_system: haiku
+              version: r1beta5
+              architecture: x86-64
+              shell: sh
+              run: |
+                set -exuo pipefail
+
+                pkgman install -y cmake git
+
+                mkdir build
+                cd build
+                cmake -DCMAKE_BUILD_TYPE=${{ matrix.build }} ..
+                cmake --build .
+                ctest -VV
+
+
